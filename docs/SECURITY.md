@@ -150,6 +150,7 @@ Sediakan cron untuk memperbarui daftar range IP Cloudflare.
 3. Izinkan 80/443 **hanya dari range IP Cloudflare**.
 4. Port panel aaPanel hanya dari IP-mu.
 5. PostgreSQL **tidak pernah** di-publish keluar.
+6. **Tencent Lighthouse punya Security Group terpisah dari `ufw`, di level cloud/hypervisor.** `ufw allow` saja tidak cukup — port yang sama juga harus dibuka di console Tencent (Instance → Firewall). Gejala kalau terlewat: Cloudflare balas 522 (origin unreachable) padahal `ufw status` dan Nginx sudah benar. Ditemukan saat Task 0.9 (2026-08-04).
 
 ### 9.4 Docker — jebakan yang wajib diketahui
 
@@ -161,7 +162,7 @@ Sediakan cron untuk memperbarui daftar range IP Cloudflare.
 
 ### 9.5 Sistem
 
-1. **`unattended-upgrades`** aktif untuk security patch otomatis.
+1. **`unattended-upgrades`** aktif untuk security patch otomatis. **Jangan percaya `systemctl is-enabled` saja** — di image VPS yang dipakai proyek ini, `/etc/apt/apt.conf.d/50unattended-upgrades` defaultnya punya origin `-security` ter-comment meski service aktif, artinya security patch **tidak** benar-benar ter-install otomatis. Wajib buka file itu dan pastikan baris `"${distro_id}:${distro_codename}-security"` tidak diawali `//`. Ditemukan saat Task 0.8 (2026-08-04).
 2. **Swap 2GB** sebagai asuransi OOM di box 2GB.
 3. **Log rotation** aktif, dan `docker image prune` terjadwal.
 4. **Monitoring disk, alert di 80%.** Disk penuh adalah cara paling umum server self-hosted mati diam-diam — Postgres berhenti menerima write dan situs error tanpa penjelasan.
