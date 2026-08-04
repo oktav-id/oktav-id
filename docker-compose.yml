@@ -1,0 +1,10 @@
+services:
+  app:
+    image: ghcr.io/oktavid/oktav-id:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - /var/lib/oktav/media:/app/media
