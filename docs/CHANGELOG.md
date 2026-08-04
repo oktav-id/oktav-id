@@ -25,6 +25,29 @@ Karena commit mengikuti Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`
 
 ## [Unreleased]
 
+### Added
+- Repo GitHub publik `oktav-id/oktav-id` diinisialisasi, branch `main` + `dev`, Conventional Commits. *(2026-08-04)*
+- Scaffold Next.js 16 + Payload CMS 3.87.0 (manual, `create-payload-app` tidak bisa dipakai — lihat Fixed) + TypeScript + Tailwind v4 + pnpm. *(2026-08-04)*
+- `.env.example` sesuai `ENV_SETUP.md`, shadcn/ui (style `new-york`) terpasang. *(2026-08-04)*
+- `Dockerfile` multi-stage + `docker-compose.yml`, `output: 'standalone'` — image produksi 307MB. *(2026-08-04)*
+- Distribusi image lewat GitHub Container Registry (`ghcr.io/oktav-id/oktav-id`). *(2026-08-04)*
+- VPS Tencent Lighthouse di-provision: swap 2GB, PostgreSQL 14 (`apt`), Node 24, Docker Engine, fail2ban, `unattended-upgrades`. *(2026-08-04)*
+- Deploy pertama live: aaPanel + Nginx (reverse proxy ke container) + Cloudflare Origin Certificate, SSL mode Full (strict), `https://oktav.id` return 200. *(2026-08-04)*
+- Cron mingguan `scripts/update-cloudflare-ips.sh` — sinkronisasi `ufw` + Nginx `real_ip` dengan range IP Cloudflare terbaru. *(2026-08-04)*
+- GitHub Actions CI (`tsc --noEmit`, eslint, `next build`, `pnpm audit --audit-level=high`, `gitleaks`) — semua check hijau di run pertama. *(2026-08-04)*
+
+### Security
+- SSH hardening: key-only, `PermitRootLogin no`, fail2ban aktif untuk sshd. *(2026-08-04)*
+- `ufw` default deny incoming; port 80/443 dibatasi ke range IP Cloudflare saja, port SSH dilindungi fail2ban. *(2026-08-04)*
+- `unattended-upgrades` default image ternyata tidak mengaktifkan origin `-security` (tidak standar) — dikoreksi manual supaya security patch benar-benar ter-install otomatis. *(2026-08-04)*
+- Ditemukan `docs/token-github.txt` berisi PAT asli tersimpan di working directory repo publik (belum sempat ter-commit) — dihentikan sebelum commit, dipindahkan keluar repo oleh pemilik. *(2026-08-04)*
+
+### Fixed
+- `create-payload-app` dan `shadcn` CLI (`pnpm dlx`/versi terbaru) tidak bisa dipakai di lingkungan ini (bug modul ESM, dan `shadcn@latest` sudah menghapus konsep style `new-york`) — discaffold manual mengikuti keputusan D-09/D-10 apa adanya. *(2026-08-04)*
+- Bug `src/app/(payload)/graphql/route.ts` (import `OPTIONS` yang tidak pernah ada di `@payloadcms/next/routes`) — baru ketahuan saat `next build` pertama kali dijalankan sungguhan di Docker. *(2026-08-04)*
+- 4 kerentanan **high** (`sharp`, `postcss` ×2, `undici`) di dependency transitif Payload/Next — diperbaiki lewat `pnpm-workspace.yaml` `overrides` ke versi terpatch, tanpa mengubah dependency langsung. *(2026-08-04)*
+- Aturan `ufw` default dari installer aaPanel (`80/443/20/21/888 ALLOW Anywhere`) yang membatalkan pembatasan ke IP Cloudflare — dihapus manual. *(2026-08-04)*
+
 ### Docs
 - Menyusun 12 dokumen perencanaan awal: PRD, ARCHITECTURE, DESIGN_SYSTEM, UX_FLOW, ASSET_PLAN, CMS_SCHEMA, SITEMAP, ENV_SETUP, SECURITY, SEO_ANALYTICS, ROADMAP, CHANGELOG. *(2026-08-01)*
 - Review menyeluruh 12 dokumen — 5 blocker, ±40 temuan, 18 keputusan terbuka teridentifikasi (`REVIEW_2026-08-01.md`). *(2026-08-01)*
