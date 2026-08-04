@@ -22,7 +22,7 @@ Status: v2.0 · Diperbarui 2026-08-02 (ditulis ulang untuk VPS + Docker)
 | Email terima | Cloudflare Email Routing | — | Forward `contact@oktav.id` → Gmail |
 | Kontak cepat | wa.me link | — | Gratis, tanpa API |
 | Hosting | VPS Tencent Lighthouse Singapore | Ubuntu 22.04 LTS | 2 vCPU / 2GB / 40GB, dibayar setahun |
-| Panel server | aaPanel | — | Nginx, SSL, firewall UI, cron |
+| Panel server | aaPanel | — | SSL panel, cron, login admin server. **Nginx di-install & dikonfigurasi terpisah via `apt` + file config manual** (`/etc/nginx/sites-available/`) — installer aaPanel ringkas yang dipakai (`install_6.0_en.sh`) tidak bundle Nginx sendiri. Jangan edit site lewat GUI aaPanel, tidak akan sinkron |
 | Kontainerisasi | Docker + Compose | — | Aplikasi saja; Postgres di host |
 | Registry | GitHub Container Registry | — | Distribusi image |
 | DNS & CDN | Cloudflare | proxy **aktif** | WAF, Bot Fight Mode, cache |
