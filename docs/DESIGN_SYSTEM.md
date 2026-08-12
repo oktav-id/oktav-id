@@ -102,7 +102,7 @@ Semua nilai **disampel langsung dari mockup**.
 | `--bg-banner` | `#41417C` | Banner "Press Start" |
 | `--navy` | `#041831` | Footer, tombol Let's Talk, judul |
 | `--text` | `#1B1B1F` | Teks utama |
-| `--muted` | `#6B7280` | Teks sekunder |
+| `--muted` | `#565F6C` | Teks sekunder |
 | `--border` | `#EAE5DC` | Border halus (jarang dipakai) |
 
 > **Ini kebalikan dari dugaan awal.** Halaman berwarna putih dan kartunya krem — bukan sebaliknya. Kesalahan ini membuat celah antar kartu terlihat seperti garis putih yang mencolok.
@@ -111,15 +111,25 @@ Semua nilai **disampel langsung dari mockup**.
 
 Warna cerah aman untuk **isian** (sprite, badge, bar) tapi gagal kontras WCAG AA untuk **teks**.
 
-| Token | Hex | Untuk |
-|---|---|---|
-| `--red` | `#CF0C04` | Isian tombol, hati, garis nav aktif |
-| `--red-text` | `#C53030` | Teks merah |
-| `--yellow` | `#F6C90E` | Coin, "PRESS START" (di atas ungu) |
-| `--green` | `#4CAF50` | Pipa, EXP bar |
-| `--green-text` | `#2F7A34` | Teks hijau |
+| Token | Hex (light) | Hex (dark) | Untuk |
+|---|---|---|---|
+| `--red` | `#CF0C04` | `#FF6B6B` | Isian tombol, hati, garis nav aktif |
+| `--red-text` | `#C53030` | `#FF6B6B` (pinjam `--red` dark) | Teks merah |
+| `--yellow` | `#F6C90E` | `#FFD84D` | Coin, badge (isian, latar terang) |
+| `--yellow-banner` | `#FFD84D` | `#FFD84D` | Teks "PRESS START" di atas `--bg-banner` — **sama di light & dark**, karena latar banner tidak ikut berubah tema |
+| `--green` | `#5DBE3F` | `#5DBE3F` | Pipa, isian EXP bar (gradient atas) — **isian, bukan teks**, tidak perlu lolos kontras AA |
+| `--green-text` | `#2F7A34` | `#5DBE3F` (pinjam `--green`) | Teks hijau |
 
-**Aturan:** jangan pernah memakai token non-`-text` untuk teks di atas latar terang.
+**Aturan:**
+- Jangan pernah memakai token non-`-text` (`--red`, `--green`, `--yellow`) untuk teks di atas latar terang — hanya untuk isian (sprite, badge, bar, tombol).
+- `--red-text` dan `--green-text` **hanya lolos kontras AA (≥4.5:1) di atas `--bg-page` dan `--bg-card`**. Jangan dipakai sebagai teks di atas kartu bertinta (`--bg-sky`, `--bg-cream`, `--bg-tech`) — tervalidasi lewat `scripts/check-contrast.mjs`.
+- `--red-text`/`--green-text` **punya varian dark tersendiri** (beda dari `--red`/`--green` fill, karena versi teks di light terlalu gelap untuk latar gelap) — pakai nilai kolom "Hex (dark)" di atas, jangan disamakan dengan light seperti token lain di §3.2.
+
+**Catatan revisi 2026-08-12:**
+- `--green` (isian) dan `--yellow-banner` dikoreksi dari nilai hasil ukur `prototype/home-prototype.html` (sudah divalidasi visual). `--yellow-banner` token baru — pemisahan "yellow isian" vs "yellow teks banner gelap".
+- `--green-text` sempat dicoba disamakan dengan nilai prototipe (`#2E8B22`, dipakai prototipe hanya sebagai gradient stop dekoratif, bukan teks) tapi **gagal validasi kontras** bahkan di atas `--bg-page` (4.31:1). Dikembalikan ke `#2F7A34` (nilai lama, lolos AA) khusus untuk pemakaian sebagai teks.
+- `--red-text`/`--green-text` awalnya tidak punya varian dark sama sekali → gagal kontras di dark mode bahkan di atas `--bg-page`/`--bg-card`. Ditambah varian dark yang meminjam nilai fill (`--red`/`--green` dark) yang sudah cukup terang.
+- `--muted` (§3.1) digelapkan dari `#6B7280` → `#565F6C` supaya lolos AA di atas ketiga kartu bertinta (`--bg-sky`, `--bg-cream`, `--bg-tech`), bukan hanya `--bg-page`/`--bg-card`.
 
 ### 3.3 Badge kategori project
 
@@ -149,7 +159,8 @@ Warna cerah aman untuk **isian** (sprite, badge, bar) tapi gagal kontras WCAG AA
 | `--border` | `#262C3D` |
 | `--red` | `#FF6B6B` |
 | `--yellow` | `#FFD84D` |
-| `--green` | `#5FD36A` |
+
+**Tidak ikut berubah di dark mode** (prototipe tidak mendefinisikan varian dark-nya, dipakai sama seperti light — lihat §3.2): `--red-text`, `--green`, `--green-text`, `--yellow-banner`, badge kategori (§3.3), status (§3.4).
 
 Ikon bergaris gelap (email, GitHub, LinkedIn) perlu `filter: invert(1) brightness(1.6)` di dark mode agar tidak hilang.
 
