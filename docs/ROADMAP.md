@@ -29,7 +29,7 @@ Setiap task punya **alasan** ("kenapa") dan **acceptance criteria** ("selesai ji
 
 | # | Task | Kenapa | Selesai jika |
 |---|---|---|---|
-| 1.1 | Setup 3 font via `next/font`: Press Start 2P, Pixelify Sans, Inter | Tipografi memengaruhi semua komponen — harus siap duluan | Ketiganya ter-render, hanya Pixelify Sans yang `preload`, subset latin |
+| 1.1 | Setup 2 font via `next/font`: Departure Mono (self-hosted), Inter | Tipografi memengaruhi semua komponen — harus siap duluan. Direvisi 2026-08-12: DESIGN_SYSTEM.md v3.0 (hasil validasi prototipe D-12b) menggantikan Press Start 2P/Pixelify Sans dengan Departure Mono untuk seluruh isi & chrome, Inter untuk nav/tagline | Keduanya ter-render, Inter subset latin, Departure Mono di-self-host dari `public/fonts/` |
 | 1.2 | Definisikan token warna di `@theme` (Tailwind v4) sesuai DESIGN_SYSTEM §3, **lalu validasi kontras** | Semua komponen mereferensikan token ini. Menemukan warna aksen gagal kontras setelah situs jadi adalah refactor terburuk yang bisa dihindari | Tidak ada hex hardcode (verifikasi: `grep -r "#[0-9a-fA-F]\{6\}" src/components` kosong) **dan** semua pasangan teks/background lolos ≥4.5:1 — khususnya headline merah di atas `--color-bg-sky` |
 | 1.3 | Setup `next-themes` + `ThemeToggle` (**ikon hati**, sesuai mockup) | Dark mode bagian dari komponen sejak awal, bukan tempelan | Toggle mengubah seluruh warna, preferensi tersimpan, default ikut sistem |
 | 1.4 | Komponen dasar: `Button`, `Card`, `Badge` dengan radius & shadow DESIGN_SYSTEM §4 | Paling sering dipakai — dibangun & diuji sebelum dipakai berulang | Sudut membulat & shadow lembut sesuai mockup, bukan sudut tajam |

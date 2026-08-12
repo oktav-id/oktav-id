@@ -430,3 +430,4 @@ Ringkasan hal yang sebelumnya tidak ada di dokumen mana pun dan sekarang wajib m
 | 2026-08-02 | Mockup ditinjau langsung — 7 pertentangan dengan `DESIGN_SYSTEM.md` ditemukan; mockup ditetapkan sebagai hakim |
 | 2026-08-02 | Seluruh 18 keputusan terbuka ditutup; Graphify ditunda; peran vault Obsidian ditetapkan |
 | 2026-08-04 | Prototipe HTML dibangun & diuji langsung di browser. Sembilan koreksi terhadap `DESIGN_SYSTEM.md` ditemukan — semuanya sudah masuk ke v3.0 |
+| 2026-08-12 | ROADMAP Task 1.1 masih menyebut skema font lama (Press Start 2P, Pixelify Sans, Inter) dari D-13 — belum disinkronkan setelah D-12b menggantikannya dengan Departure Mono + Inter di `DESIGN_SYSTEM.md` v3.0. Diperbaiki: ROADMAP mengikuti dokumen terbaru (Departure Mono + Inter) |
