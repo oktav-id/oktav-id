@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, MessageCircle } from "lucide-react";
+import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileDrawer } from "@/components/mobile-drawer";
+import { LogoMark, ChatIcon } from "@/components/game/game-icons";
 
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
@@ -18,9 +19,6 @@ const NAV_LINKS = [
   { label: "CONTACT", href: "/contact" },
 ];
 
-// ponytail: logo sprite & ikon chat lucide sementara, sama seperti
-// ThemeToggle Task 1.3 — sprite asli (logo-mark.png/ic-chat.png)
-// menyusul lapisan components/game/ di Task 1.7.
 export function Navbar() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -29,7 +27,8 @@ export function Navbar() {
     <header className="bg-page sticky top-0 z-40 pt-4">
       <div className="mx-auto w-full max-w-[1478px] px-6">
         <div className="bg-card-warm flex h-[58px] items-center justify-between gap-4 rounded-card px-4 shadow-card">
-          <div className="flex min-w-0 items-baseline gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <LogoMark size={28} />
             <span className="text-navy font-sans text-lg font-bold">
               oktav.id
             </span>
@@ -60,10 +59,10 @@ export function Navbar() {
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/contact"
-              className="bg-navy hidden items-center gap-2 rounded-pill px-4 py-2 text-[13px] font-bold text-white xl:inline-flex"
+              className="bg-navy text-navy-foreground hidden items-center gap-2 rounded-pill px-4 py-2 text-[13px] font-bold xl:inline-flex"
             >
               LET&apos;S TALK
-              <MessageCircle className="size-4" />
+              <ChatIcon size={16} />
             </Link>
             <ThemeToggle />
             <button

@@ -106,15 +106,15 @@ Kolom **Lisensi** dan **Status** wajib diisi. Status `sementara` = harus diganti
 
 | Asset | Sumber | Lisensi | Status |
 |---|---|---|---|
-| Background langit hero (awan, gradasi) | Pack / custom | — | Belum |
-| `sprite-coin` (bobbing) | Pack pixel-art | — | Belum · **sementara** |
-| `sprite-block-question` | Pack pixel-art | — | Belum · **sementara** |
-| `sprite-pipe` | Pack pixel-art | — | Belum · **sementara** |
-| `sprite-brick` | Pack pixel-art | — | Belum · **sementara** |
+| `sprite-cloud-1`/`sprite-cloud-2` (awan) | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang** di `public/assets/sprites/`, belum dirender ke halaman (Fase 2) |
+| `sprite-coin` (bobbing) | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang**, belum dirender · **sementara** (D-16, gaya Mario) |
+| `sprite-block-question` | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang**, belum dirender · **sementara** (D-16) |
+| `sprite-pipe` | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang**, belum dirender · **sementara** (D-16) |
+| `sprite-brick` | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang**, belum dirender · **sementara** (D-16) |
 | `sprite-tree`, `sprite-bush` | Pack pixel-art | — | Belum |
-| `sprite-heart` (skill level) | Pack pixel-art | — | Belum |
-| `sprite-ground` (strip tanah) | Pack pixel-art | — | Belum |
-| `avatar-oktav-hero` | AI-generated | — | Belum — *butuh brief detail* |
+| `sprite-heart` (skill level) | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang & dipakai** (ThemeToggle, Footer) |
+| `sprite-scenery` (strip tanah/dekorasi) | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang**, belum dirender ke halaman (Fase 2) |
+| `avatar-oktav-hero` | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang** di `public/assets/avatars/`, belum dirender (Fase 2) |
 | Ikon tech stack (16 logo) | Simple Icons/Devicon | Brand resmi | Belum |
 | Background banner (gunung, kastil, bintang) | Pack / custom | — | Belum |
 
@@ -156,10 +156,12 @@ Kolom **Lisensi** dan **Status** wajib diisi. Status `sementara` = harus diganti
 
 | Asset | Sumber | Lisensi | Status |
 |---|---|---|---|
-| Favicon pixel | Custom, turunan logo mockup | Milik sendiri | Belum |
-| Logo navbar (SVG) | Vektor ulang dari mockup | Milik sendiri | Perlu di-vektor ulang |
+| Favicon pixel | Custom, turunan logo mockup | Milik sendiri | Belum — alur brief+generate §6 belum jalan |
+| Logo navbar | Fiverr — dibeli (PNG raster) | Milik sendiri, hak pakai komersial | **Terpasang & dipakai** (Navbar) — masih raster, belum di-vektor ulang jadi SVG |
+| Ikon "LET'S TALK" (chat) | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang & dipakai** (Navbar) |
+| Ikon "WORLD 0-1" (bendera) | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang & dipakai** (Footer) |
 | `og-default.png` | Template | Milik sendiri | Belum |
-| Ikon hati untuk `ThemeToggle` | Custom | — | Belum |
+| Ikon hati untuk `ThemeToggle` | Fiverr — dibeli | Milik sendiri, hak pakai komersial | **Terpasang & dipakai** |
 
 ---
 
