@@ -6,8 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-departure-mono);
+  --font-mono: var(--font-departure-mono);
+  --font-nav: var(--font-inter);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -28,6 +29,44 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* DESIGN_SYSTEM.md §3 — token bento/pixel-art.
+     Nama var CSS mengikuti dokumen persis (--bg-page dst), tapi key
+     Tailwind di sini sengaja tanpa dobel "bg-" supaya jadi utility
+     yang idiomatik: bg-page (bukan bg-bg-page). */
+  --color-page: var(--bg-page);
+  --color-card-warm: var(--bg-card);
+  --color-sky: var(--bg-sky);
+  --color-cream: var(--bg-cream);
+  --color-tech: var(--bg-tech);
+  --color-banner: var(--bg-banner);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-text: var(--text);
+  --color-muted-text: var(--muted-text);
+  --color-hairline: var(--hairline);
+  --color-red: var(--red);
+  --color-red-text: var(--red-text);
+  --color-yellow: var(--yellow);
+  --color-yellow-banner: var(--yellow-banner);
+  --color-green: var(--green);
+  --color-green-text: var(--green-text);
+  --color-badge-webapp: var(--badge-webapp);
+  --color-badge-website: var(--badge-website);
+  --color-badge-saas: var(--badge-saas);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+
+  /* DESIGN_SYSTEM.md §4 — bentuk & bayangan. Nilai tetap, tidak beda
+     antar tema (dokumen tidak mendefinisikan varian dark). */
+  --radius-card: 12px;
+  --radius-inner: 9px;
+  --radius-btn: 8px;
+  --radius-pill: 5px;
+  --shadow-card: 0 1px 2px rgba(60, 45, 25, .05), 0 4px 14px rgba(60, 45, 25, .06);
+  --shadow-hover: 0 10px 26px rgba(60, 45, 25, .11);
 }
 
 :root {
@@ -50,6 +89,33 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
+
+  /* DESIGN_SYSTEM.md §3.1-3.4 (light). --muted-text/--hairline dipakai
+     (bukan --muted/--border) karena nama itu sudah dipakai shadcn di atas. */
+  --bg-page: #FEFEFE;
+  --bg-card: #FBF9F5;
+  --bg-sky: #BFE0FB;
+  --bg-cream: #FEF3DE;
+  --bg-tech: #E4F0FB;
+  --bg-banner: #41417C;
+  --navy: #041831;
+  --navy-foreground: #FFFDF9;
+  --text: #1B1B1F;
+  --muted-text: #6B7280;
+  --hairline: #EAE5DC;
+  --red: #CF0C04;
+  --red-text: #C53030;
+  --yellow: #F6C90E;
+  --yellow-banner: #FFD84D;
+  --green: #5DBE3F;
+  --green-text: #2F7A34;
+  --badge-webapp: #7C5CD6;
+  --badge-website: #3DBE5B;
+  --badge-saas: #3B82F6;
+  --focus: #3B82F6;
+  --success: #2F7A34;
+  --error: #C53030;
+  --warning: #8A6D00;
 }
 
 .dark {
@@ -71,6 +137,27 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+
+  /* DESIGN_SYSTEM.md §3.5 (dark). Token yang tidak di-override di sini
+     (yellow-banner, badge, status) memakai nilai light apa adanya —
+     tidak ada varian dark yang terdokumentasi/tervalidasi untuk itu. */
+  --bg-page: #0B0D17;
+  --bg-card: #141828;
+  --bg-sky: #1E2A47;
+  --bg-cream: #241F30;
+  --bg-tech: #161C2E;
+  --bg-banner: #2E2456;
+  --navy: #E8EAF6;
+  --navy-foreground: #0B0D17;
+  --text: #F2F3F7;
+  --muted-text: #9AA1B2;
+  --hairline: #262C3D;
+  --red: #FF6B6B;
+  --yellow: #FFD84D;
+  /* red-text/green-text: varian dark tersendiri, pinjam nilai --red/--green
+     fill dark yang sudah cukup terang untuk latar gelap (lihat DESIGN_SYSTEM §3.2) */
+  --red-text: #FF6B6B;
+  --green-text: #5DBE3F;
 }
 
 @layer base {

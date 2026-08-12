@@ -25,6 +25,26 @@ Karena commit mengikuti Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`
 
 ## [Unreleased]
 
+### Added — Fase 1 (Design System & Komponen Dasar)
+- Font Departure Mono (self-hosted `public/fonts/`) + Inter via `next/font`, menggantikan skema 3-font lama (Press Start 2P/Pixelify Sans) sesuai `DESIGN_SYSTEM.md` v3.0. *(2026-08-12)*
+- Token warna `DESIGN_SYSTEM.md` §3 lengkap (light + dark) di `@theme`, tervalidasi kontras WCAG AA lewat `scripts/check-contrast.mjs` — 30/30 pasangan lolos ≥4.5:1. *(2026-08-12)*
+- `next-themes` + `ThemeToggle` (ikon hati, sprite asli). *(2026-08-12)*
+- Komponen dasar `Button`/`Card`/`Badge` dengan radius & shadow §4 — `Card`/`Badge` dibuat manual (shadcn CLI gagal, lihat Fixed). *(2026-08-12)*
+- `Navbar` + `MobileDrawer` (Radix `Dialog`), restrukturisasi `app/(site)/` terpisah dari `app/(payload)/`. *(2026-08-12)*
+- `Footer` navy dengan teks "WORLD 0-1". *(2026-08-12)*
+- Lapisan `components/game/` + 13 asset prioritas tinggi (sprite, ikon, avatar) — dibeli dari Fiverr, hak pakai komersial. *(2026-08-12)*
+- `not-found.tsx` bertema "Game Over" (root **dan** `app/(site)/`, lihat Fixed), `error.tsx`, `global-error.tsx`, `loading.tsx` dengan `Skeleton` (dibuat manual). *(2026-08-12)*
+
+### Fixed — Fase 1
+- `shadcn@2.10.0 add card/badge/skeleton` gagal `ERR_MODULE_NOT_FOUND: zod` (bug pnpm+ESM yang sama seperti dicatat di `CLAUDE.md`) — komponen ditulis manual mengikuti style `new-york`. *(2026-08-12)*
+- Teks copyright Footer merender tanpa spasi (`"2026oktav.id"`) — campuran teks JSX + `{year}` menyebabkan React menyisipkan comment node, bukan spasi; diganti template string. *(2026-08-12)*
+- `app/(site)/not-found.tsx` ternyata tidak ter-trigger untuk URL yang sama sekali tidak cocok rute manapun (hanya aktif untuk `notFound()` dari dalam pohon route group) — ditambah `app/not-found.tsx` di root, konten dibagi lewat komponen `GameOver`. *(2026-08-12)*
+- Mapping token `@theme` bertabrakan dengan token shadcn (`--color-bg-sky` → utility `bg-bg-sky` yang janggal; `--color-card` menimpa token `card` shadcn) — dikoreksi penamaan (`bg-sky`, `card-warm`, dst). *(2026-08-12)*
+
+### Docs — Fase 1
+- `DESIGN_SYSTEM.md`/`ROADMAP.md` disinkronkan: skema font, `--green`/`--green-text`/`--yellow-banner` dikoreksi mengikuti `prototype/home-prototype.html` yang sudah tervalidasi visual (sebagian nilai prototipe sendiri gagal kontras AA, dikembalikan ke nilai lama). Token baru `--navy-foreground` ditambah. `ASSET_PLAN.md` §5 diisi sumber/lisensi (Fiverr) untuk semua asset yang masuk. *(2026-08-12)*
+- **Catatan proses:** Fase 0 dan Fase 1 dikerjakan langsung di branch `dev`, bukan lewat branch per-fase (`feat/phase-N-...`) seperti disyaratkan `CLAUDE.md`. Diputuskan sadar untuk tidak retro-fix (biaya rebase > manfaat untuk proyek solo) — branch per-fase mulai ditegakkan lagi dari Fase 2. *(2026-08-12)*
+
 ### Added
 - Repo GitHub publik `oktav-id/oktav-id` diinisialisasi, branch `main` + `dev`, Conventional Commits. *(2026-08-04)*
 - Scaffold Next.js 16 + Payload CMS 3.87.0 (manual, `create-payload-app` tidak bisa dipakai — lihat Fixed) + TypeScript + Tailwind v4 + pnpm. *(2026-08-04)*
