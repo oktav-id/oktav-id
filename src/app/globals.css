@@ -57,6 +57,15 @@
   --color-success: var(--success);
   --color-error: var(--error);
   --color-warning: var(--warning);
+
+  /* DESIGN_SYSTEM.md §4 — bentuk & bayangan. Nilai tetap, tidak beda
+     antar tema (dokumen tidak mendefinisikan varian dark). */
+  --radius-card: 12px;
+  --radius-inner: 9px;
+  --radius-btn: 8px;
+  --radius-pill: 5px;
+  --shadow-card: 0 1px 2px rgba(60, 45, 25, .05), 0 4px 14px rgba(60, 45, 25, .06);
+  --shadow-hover: 0 10px 26px rgba(60, 45, 25, .11);
 }
 
 :root {
