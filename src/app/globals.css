@@ -41,6 +41,7 @@
   --color-tech: var(--bg-tech);
   --color-banner: var(--bg-banner);
   --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
   --color-text: var(--text);
   --color-muted-text: var(--muted-text);
   --color-hairline: var(--hairline);
@@ -98,6 +99,7 @@
   --bg-tech: #E4F0FB;
   --bg-banner: #41417C;
   --navy: #041831;
+  --navy-foreground: #FFFDF9;
   --text: #1B1B1F;
   --muted-text: #6B7280;
   --hairline: #EAE5DC;
@@ -146,6 +148,7 @@
   --bg-tech: #161C2E;
   --bg-banner: #2E2456;
   --navy: #E8EAF6;
+  --navy-foreground: #0B0D17;
   --text: #F2F3F7;
   --muted-text: #9AA1B2;
   --hairline: #262C3D;

@@ -101,6 +101,7 @@ Semua nilai **disampel langsung dari mockup**.
 | `--bg-tech` | `#E4F0FB` | Kartu Tech & Tools |
 | `--bg-banner` | `#41417C` | Banner "Press Start" |
 | `--navy` | `#041831` | Footer, tombol Let's Talk, judul |
+| `--navy-foreground` | `#FFFDF9` | Teks di atas `--navy` (footer, tombol Let's Talk) — **ikut terbalik** di dark mode karena `--navy` sendiri terbalik, lihat §3.5 |
 | `--text` | `#1B1B1F` | Teks utama |
 | `--muted` | `#565F6C` | Teks sekunder |
 | `--border` | `#EAE5DC` | Border halus (jarang dipakai) |
@@ -154,6 +155,7 @@ Warna cerah aman untuk **isian** (sprite, badge, bar) tapi gagal kontras WCAG AA
 | `--bg-tech` | `#161C2E` |
 | `--bg-banner` | `#2E2456` |
 | `--navy` | `#E8EAF6` (**dibalik**) |
+| `--navy-foreground` | `#0B0D17` (**ikut dibalik**) |
 | `--text` | `#F2F3F7` |
 | `--muted` | `#9AA1B2` |
 | `--border` | `#262C3D` |
