@@ -27,7 +27,7 @@ export function MobileDrawer({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-xs flex-col gap-6 bg-page p-6 shadow-hover data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right">
           <div className="flex items-center justify-between">
-            <Dialog.Title className="text-text font-nav text-base font-bold">
+            <Dialog.Title className="text-text font-sans text-base font-bold">
               Menu
             </Dialog.Title>
             <Dialog.Close aria-label="Tutup menu" className="text-text">
@@ -40,7 +40,7 @@ export function MobileDrawer({
                 key={link.href}
                 href={link.href}
                 onClick={() => onOpenChange(false)}
-                className="font-nav text-text border-b-2 border-transparent pb-1 text-sm font-bold tracking-wide"
+                className="font-sans text-text border-b-2 border-transparent pb-1 text-sm font-bold tracking-wide"
               >
                 {link.label}
               </Link>

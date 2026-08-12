@@ -32,7 +32,7 @@ export function Navbar() {
             <span className="text-navy font-sans text-lg font-bold">
               oktav.id
             </span>
-            <span className="font-nav text-muted-text hidden truncate text-[11px] font-bold xl:inline">
+            <span className="font-sans text-muted-text hidden truncate text-[11px] font-bold xl:inline">
               // FULL STACK DEV &amp; AI VIDEO EDITOR
             </span>
           </div>
@@ -46,7 +46,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "font-nav text-navy border-b-[3px] border-transparent py-1 text-[13.5px] font-bold tracking-wide",
+                    "font-sans text-navy border-b-[3px] border-transparent py-1 text-[13.5px] font-bold tracking-wide",
                     active && "border-red"
                   )}
                 >

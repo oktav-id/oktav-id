@@ -38,14 +38,13 @@ Kartu memakai sudut membulat dan bayangan lembut — bukan UI pixel bersudut taj
 
 | Peran | Font | Catatan |
 |---|---|---|
-| Seluruh isi & chrome | **Departure Mono** | Monospace pixel, descender penuh, lisensi SIL OFL (bebas komersial) |
-| Menu nav & tagline navbar | **Inter** (sans) | Sesuai mockup — nav memakai sans tebal, bukan pixel |
+| Seluruh isi & chrome, **termasuk nav & tagline navbar** | **Departure Mono** | Monospace pixel, descender penuh, lisensi SIL OFL (bebas komersial) |
 | Badan artikel blog | **belum final** | Lihat peringatan di §2.4 |
 
 **Sumber:** `https://cdn.jsdelivr.net/gh/rektdeckard/departure-mono@1.500/public/assets/DepartureMono-Regular.woff2`
 Di build sungguhan, **self-host** file `.woff2` ini di `public/fonts/` — jangan bergantung pada CDN pihak ketiga.
 
-**Keputusan yang menyimpang dari mockup:** mockup memakai sans biasa untuk teks isi (deskripsi kartu, paragraf About). Oktav memutuskan teks isi ikut memakai font pixel agar tema retro lebih terasa. Ini **disengaja**, bukan kesalahan.
+**Keputusan yang menyimpang dari mockup:** mockup memakai sans biasa untuk teks isi (deskripsi kartu, paragraf About) **dan** untuk nav/tagline navbar. Oktav memutuskan **semua** teks chrome ikut memakai font pixel (termasuk nav, bukan cuma isi) agar tema retro lebih terasa — direvisi 2026-08-12 setelah melihat hasil render nav dengan Inter. Ini **disengaja**, bukan kesalahan. Inter tetap dipakai sebagai kandidat font badan artikel blog (§2.4), belum untuk chrome.
 
 ### 2.2 Penebalan
 
@@ -67,7 +66,7 @@ Monospace lebih lebar dari sans pada ukuran yang sama, jadi angka di bawah lebih
 | Sub-headline hero (h2) | 31px, max-width **505px** | Harus pecah jadi 3 baris seperti mockup |
 | Paragraf hero | 14px, max-width 390px | 3 baris |
 | Judul section | 16px (13.5px di kartu trio) | |
-| Nav link | 13.5px, Inter 700 | |
+| Nav link | 13.5px, Departure Mono 700 | |
 | Tombol | 14–15px | |
 | Judul kartu project | 13.5px | |
 | Deskripsi kartu | 11.5px | |
